@@ -1,0 +1,61 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: kb-backend
+  # 多环境：默认 dev（本地/答辩演示），生产用 SPRING_PROFILES_ACTIVE=prod 覆盖
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:kb_platform}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:20MB}
+      max-request-size: ${MAX_REQUEST_SIZE:22MB}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+jwt:
+  secret: ${JWT_SECRET:g01-kb-platform-local-dev-jwt-secret-2026-key}
+  expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+
+ai:
+  base-url: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+  # 密钥只从环境变量注入，不提供默认值，禁止写入仓库
+  api-key: ${AI_API_KEY:}
+  chat-model: ${AI_CHAT_MODEL:qwen4-max}
+  embedding-model: ${AI_EMBEDDING_MODEL:text-embedding-v4}
+  embedding-dimension: ${AI_EMBEDDING_DIMENSION:1024}
+  timeout-seconds: ${AI_TIMEOUT_SECONDS:60}
+  similarity-threshold: ${AI_SIMILARITY_THRESHOLD:0.7}
+  top-k: ${AI_TOP_K:3}
+
+app:
+  storage:
+    # 资料原始文件存放目录（本地），相对启动目录（在 backend/ 下启动即为 backend/data/uploads）
+    upload-dir: ${APP_STORAGE_DIR:./data/uploads}
+    max-file-size-mb: ${APP_STORAGE_MAX_MB:20}
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+logging:
+  level:
+    com.g01.kb: info

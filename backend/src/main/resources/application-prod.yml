@@ -1,0 +1,40 @@
+# ============================================================
+# 生产环境（SPRING_PROFILES_ACTIVE=prod 时生效）
+# 原则：敏感配置一律来自环境变量，不提供任何本地默认值；
+#       变量缺失时启动直接失败（fail-fast），避免误用开发默认值上线。
+# 需要注入的环境变量：
+#   DB_URL / DB_USERNAME / DB_PASSWORD
+#   JWT_SECRET（>= 32 字节）
+#   AI_API_KEY（不配置则智能问答降级为关键词检索）
+#   APP_STORAGE_DIR（资料文件存储目录的绝对路径）
+# ============================================================
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+jwt:
+  secret: ${JWT_SECRET}
+
+ai:
+  api-key: ${AI_API_KEY:}
+
+app:
+  storage:
+    upload-dir: ${APP_STORAGE_DIR}
+
+# 生产关闭在线接口文档：关闭 springdoc 接口文档与 Knife4j 增强，
+# 同时由 ProdDocsBlockFilter 兜底拦截 /doc.html、/v3/api-docs 等静态资源
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+knife4j:
+  enable: false
+
+logging:
+  level:
+    com.g01.kb: info

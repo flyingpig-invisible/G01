@@ -1,0 +1,14 @@
+# ============================================================
+# 开发 / 答辩演示环境（默认激活：SPRING_PROFILES_ACTIVE 未设置时为 dev）
+# 特点：沿用 application.yml 中的本地默认值（localhost:3306 / root / 123456），
+#       开启 Knife4j 在线接口文档，便于本地调试与答辩演示。
+# ============================================================
+knife4j:
+  enable: true
+
+ai:
+  api-key: sk-ws-H.YPREPEX.1FTY.MEUCIQCBN8JlwdRrIsaYD3v_vKtdvCtFbDH2PLJRlHmFa87M1QIgC9ySCNraQhgq0ATHc7opswE59qMFAdbeXGgQRUZEgcs
+
+logging:
+  level:
+    com.g01.kb: info
